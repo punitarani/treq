@@ -1,0 +1,35 @@
+[project]
+name = "treq"
+version = "0.1.0"
+description = "MCP Tools Ranking, Retrieval, and Efficient Querying"
+readme = "README.md"
+authors = [
+    { name = "Punit Arani", email = "punitsai36@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.0.15",
+    "mcp>=1.12.3",
+    "networkx>=3.5",
+    "pydantic>=2.11.7",
+    "scikit-learn>=1.7.1",
+    "sentence-transformers>=5.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.10.5",
+    "python-dotenv>=1.1.1",
+    "requests>=2.32.4",
+    "ruff>=0.12.7",
+    "tqdm>=4.67.1",
+]
+
+[tool.uv.scripts]
+download-model = "python scripts/download_model.py"
+format = "ruff format"
+lint = "ruff check --fix"
